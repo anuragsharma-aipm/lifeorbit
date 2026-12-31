@@ -245,7 +245,7 @@
     "scope_goals": "Titles, progress and dates",
     "scope_tasks": "Today, this week and what is open",
     "scope_habits": "Your habits and their rhythm",
-    "scope_events": "The next seven days",
+    "scope_events": "The next two weeks",
     "scope_checkins": "This week’s averages",
     "scope_sleep": "Hours slept",
     "scope_activity": "Minutes by type",
@@ -1231,7 +1231,7 @@
   },
   "privacy": {
     "stored": "What LifeOrbit holds",
-    "stored_text": "All of it is on this server and nowhere else. LifeOrbit has no central service, no tracking and no advertising. Journal, reflections, money notes, calendar details and keys are also encrypted in the database.",
+    "stored_text": "All of it is on this server and nowhere else. LifeOrbit has no central service, no tracking and no advertising. Your journal, reflections, evening answers, what you wrote about yourself, agent results, reviews and keys are also encrypted in the database.",
     "st_life": "Life area ratings",
     "st_goals": "Goals",
     "st_habits": "Habits",
