@@ -27,7 +27,6 @@ COPY backend/ /app/backend/
 COPY docker/run.py /app/run.py
 WORKDIR /app
 # run.py gives /data to the user "lifeorbit" (10001) and becomes that user before it starts anything.
-VOLUME /data
 EXPOSE 3000
 ENTRYPOINT ["python", "/app/run.py"]
 CMD ["all"]
