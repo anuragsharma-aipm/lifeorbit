@@ -3,10 +3,13 @@
 **LifeOrbit. Your Life. Your Goals. Your Intelligence.**
 An open-source, self-hosted personal life operating system.
 
-## Problem
-People keep goals, habits, health notes, money and reflections in separate places, and most tools reward
-activity over meaning. Few answer "how am I doing, what deserves attention, what next?" in terms of the
-person's own values, and most that use AI tie the person to one company.
+## Vision, mission and problem
+**Vision:** everyone has intelligence working for the life they chose, and it belongs to them.
+**Mission:** give every person a private place to see their whole life, decide what matters and act on it, with AI
+as an advisor they control.
+**Problem:** AI made answers plentiful. Context, direction and trust are now scarce. Life is split across apps that
+reward activity over meaning, and the most personal context sits in one company's account. The full case, with
+sources, is in the [README](../README.md).
 
 ## Who it is for
 Students, professionals, executives, entrepreneurs, parents, carers and retired people, including those with
