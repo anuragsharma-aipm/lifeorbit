@@ -54,7 +54,7 @@ The demand is here, and the control is missing. Models will keep getting better 
 
 ## For every language
 
-LifeOrbit is designed for every language, and more are being added. Text, dates, plurals and writing direction are built to adapt, including for languages written from right to left. Version 0.1 works in English and Hindi today, and anyone can [add the next one](docs/guides/add-language.md) by translating files, mostly without writing code.
+LifeOrbit is designed for every language, and more are planned. Text, dates, plurals and writing direction are built to adapt, including for languages written from right to left. Version 0.1 works in English and Hindi today, and anyone can [add the next one](docs/guides/add-language.md) by translating files, mostly without writing code.
 
 ## What we will not do
 
