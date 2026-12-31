@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource/tiro-devanagari-hindi/400.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --sunken: #f0eee8;
+  --ink: #0b1220;
+  --muted: #5a6275;
+  --line: #e2dfd6;
+  --primary: #4f46e5;
+  --primary-ink: #ffffff;
+  --primary-soft: #ecebfd;
+  --violet: #8b5cf6;
+  --good: #0b7a57;
+  --good-soft: #def3ea;
+  --gold: #8a670e;
+  --gold-soft: #f8efd3;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --wheel-good: #10b981;
+  --wheel-mid: #6d66ee;
+  --wheel-gold: #d4af37;
+  --s1: #4f46e5;
+  --s2: #d9822b;
+  --s3: #0e9f7a;
+  --shadow: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -16px rgb(11 18 32 / 0.18);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #121b2e;
+  --sunken: #0e1626;
+  --ink: #eef0f6;
+  --muted: #a3acc0;
+  --line: #243049;
+  --primary: #9a95fa;
+  --primary-ink: #0b1220;
+  --primary-soft: #1f2450;
+  --violet: #a78bfa;
+  --good: #4bd6a4;
+  --good-soft: #10352c;
+  --gold: #e0be55;
+  --gold-soft: #362e16;
+  --danger: #ff9a91;
+  --danger-soft: #3d1f22;
+  --wheel-good: #1fae80;
+  --wheel-mid: #6a64e8;
+  --wheel-gold: #c9a63a;
+  --s1: #7c78f2;
+  --s2: #cf7a22;
+  --s3: #12a37c;
+  --shadow: none;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-violet: var(--violet);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Manrope Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-display: "Tiro Devanagari Hindi", "Noto Sans Devanagari Variable", Georgia, serif;
+  --shadow-card: var(--shadow);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text="large"] { font-size: 118.75%; }
+/* Devanagari needs more room above and below the line. */
+html:lang(hi) { line-height: 1.7; }
+body { min-height: 100dvh; font-variant-numeric: tabular-nums; }
+
+@layer base {
+  h1, h2, h3, p { text-wrap: pretty; overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+  button, summary, [role="button"] { cursor: pointer; }
+  ::selection { background: var(--primary); color: var(--primary-ink); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.rise { animation: rise 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] ::before { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+
+.prose-lo h1, .prose-lo h2, .prose-lo h3 { font-weight: 650; margin: 1.1em 0 0.35em; }
+.prose-lo h1 { font-size: 1.15em; } .prose-lo h2 { font-size: 1.05em; } .prose-lo h3 { font-size: 1em; }
+.prose-lo p, .prose-lo ul, .prose-lo ol { margin: 0.5em 0; }
+.prose-lo ul { list-style: disc; padding-inline-start: 1.2em; } .prose-lo ol { list-style: decimal; padding-inline-start: 1.4em; }
+.prose-lo li { margin: 0.25em 0; } .prose-lo > :first-child { margin-top: 0; }
