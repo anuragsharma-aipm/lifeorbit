@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Compass, SlidersHorizontal, Timer } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -77,6 +78,7 @@ function Steps({ profile, orbit }: { profile: Profile; orbit: Orbit }) {
             </div>
             <label className="mt-8 block max-w-2xl"><span className="text-sm font-semibold">{t("own_words")}</span><Textarea className="mt-1.5" rows={2} maxLength={1000} placeholder={t("own_words_placeholder")} value={words} onChange={(e) => setWords(e.target.value)} /></label>
             <Button size="lg" className="mt-7" disabled={!changes.length && !words.trim()} onClick={() => setStep("how")}>{c("next")}</Button>
+            <p className="mt-6"><Link href="/settings/data" className="inline-flex min-h-9 items-center text-sm font-semibold text-primary">{t("have_export")}</Link></p>
           </>
         )}
         {step === "how" && (

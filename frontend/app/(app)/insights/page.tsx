@@ -60,9 +60,9 @@ export default function Insights() {
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-2xl">{t("numbers")}</h2><Chips label={t("period")} value={period} onChange={setPeriod} options={["day", "week", "month", "quarter", "year"].map((k) => ({ value: k, label: t(`p_${k}` as never) }))} /></div>
         <p className="mb-3 text-sm text-muted">{dates.full(a.start)} – {dates.full(a.end)}</p>
-        <dl className="grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-8">{shown.map((x) => (
-          <div key={x.key} className="border-b border-line py-3"><div className="flex items-baseline justify-between gap-3"><dt className="text-sm font-medium">{t(`f_${x.key}` as never)}</dt><dd className="text-end"><span className="text-xl font-semibold">{x.now}</span><span className="ms-2 text-xs text-muted">{t("before", { v: x.before })}</span></dd></div>
-            <details className="text-xs text-muted"><summary className="inline-flex min-h-7 items-center font-semibold text-primary">{t("working")}</summary><p className="pb-1">{x.how}</p></details></div>))}</dl>
+        <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 sm:gap-x-8">{shown.map((x) => (
+          <li key={x.key} className="border-b border-line py-3"><div className="flex items-baseline justify-between gap-3"><h3 className="text-sm font-medium">{t(`f_${x.key}` as never)}</h3><p className="text-end"><span className="text-xl font-semibold">{x.now}</span><span className="ms-2 text-xs text-muted">{t("before", { v: x.before })}</span></p></div>
+            <details className="text-xs text-muted"><summary className="inline-flex min-h-7 items-center font-semibold text-primary">{t("working")}</summary><p className="pb-1">{x.how}</p></details></li>))}</ul>
         <p className="mt-3 text-sm text-muted">{t("missing")}</p>
       </section>
       <Part title={t("heat")} text={t("heat_text")}><Heatmap days={series.heatmap} today={profile.today} /></Part>

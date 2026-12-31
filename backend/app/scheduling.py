@@ -227,12 +227,17 @@ def clean_up(me: Ctx, now: datetime) -> None:
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    logging.getLogger("httpx").setLevel(logging.WARNING)  # its messages would include private calendar addresses
     get_settings().master_key()
     stop = threading.Event()
     for s in (signal.SIGTERM, signal.SIGINT):
         signal.signal(s, lambda *_: stop.set())
+    run(stop)
+
+
+def run(stop: threading.Event) -> None:
+    """Works through the queue and the schedules until `stop` is set."""
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # its messages would include private calendar addresses
     factory = session_factory()
 
     def loop() -> None:

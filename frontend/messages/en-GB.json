@@ -117,6 +117,7 @@
     "cat_profile": "your profile",
     "cat_description": "your description of the agent",
     "cat_notes": "background you gave the agent",
+    "cat_reflections": "your evening answers",
     "cat_memories": "what the agent remembers"
   },
   "analytics": {
@@ -164,7 +165,7 @@
     "feel_text": "From your check-ins, 1 to 5, over the last three months.",
     "sleep_text": "Hours you recorded. This is your own note, and not a sleep study.",
     "time": "Where time went",
-    "time_text": "Hours logged each week, for the last 13 weeks.",
+    "time_text": "Minutes logged each week, for the last 13 weeks.",
     "g_people": "People",
     "g_self": "Yourself",
     "where": "Time by life area",
@@ -656,6 +657,7 @@
     "not_found": "This could not be found.",
     "not_signed_in": "Please sign in.",
     "admin_only": "Only an administrator can do this.",
+    "setup_code_wrong": "The setup code is not right. Whoever installed this server chose it.",
     "registration_closed": "New accounts are not open on this server.",
     "email_in_use": "An account with this email already exists.",
     "password_too_short": "Please use at least {min} characters.",
@@ -1157,7 +1159,8 @@
     "dash_hint": "You can move, resize, add and hide every part of it later.",
     "finish": "Open my LifeOrbit",
     "finish_direction": "Find my direction",
-    "then_unsure": "Next, seven gentle questions will help you find a first direction."
+    "then_unsure": "Next, seven gentle questions will help you find a first direction.",
+    "have_export": "I already have a LifeOrbit export"
   },
   "orbit": {
     "title": "My LifeOrbit",
@@ -1362,7 +1365,7 @@
     "this_monthly": "This month",
     "last_monthly": "Last month",
     "with_ai": "Add a reflection written by AI",
-    "with_ai_hint": "Sends the summary to your provider. Journal entries are not included.",
+    "with_ai_hint": "Sends the summary to your provider. It includes lines from your evening answers. Journal entries are not included.",
     "past": "Past reviews",
     "export": "Export",
     "s_ai": "Reflection",
@@ -1502,7 +1505,9 @@
     "local_only_hint": "Only models on your own network may be used. Outside providers are blocked.",
     "journal_private": "Your journal is never sent to outside AI providers unless you allow it in the Privacy Centre.",
     "finish": "Finish setup",
-    "done_already": "This server is already set up."
+    "done_already": "This server is already set up.",
+    "code": "Setup code",
+    "code_hint": "The code you chose when you put this server online."
   },
   "sources": {
     "place": "Your town or city",

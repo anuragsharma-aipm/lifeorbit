@@ -1,4 +1,5 @@
 import logging
+import threading
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from typing import Any
@@ -40,7 +41,17 @@ log = logging.getLogger("lifeorbit")
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     get_settings().master_key()  # stop at start-up, not on the first request, if the key is unusable
+    if not get_settings().worker_in_api:
+        yield
+        return
+    from .scheduling import run
+
+    stop = threading.Event()
+    worker = threading.Thread(target=run, args=(stop,), name="worker")
+    worker.start()
     yield
+    stop.set()
+    worker.join()
 
 
 app = FastAPI(
@@ -69,7 +80,7 @@ async def guard(request: Request, call_next: Callable[[Request], Awaitable[Respo
     return response
 
 
-def fail(status: int, code: str, **params: Any) -> JSONResponse:
+def fail(status: int, code: str, /, **params: Any) -> JSONResponse:
     return JSONResponse({"error": {"code": code, "params": params}}, status_code=status)
 
 

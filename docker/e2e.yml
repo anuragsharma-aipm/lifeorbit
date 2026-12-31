@@ -1,0 +1,5 @@
+# Only for the browser tests: they use a stand-in AI provider and news feed on this computer.
+services:
+  api: &test
+    environment: { ALLOW_PRIVATE_FEEDS: "true", RATE_LIMIT_ENABLED: "false" }
+  worker: *test

@@ -89,4 +89,4 @@ export interface PeriodSummary {
   milestones: { reached: number; due: number; due_done: number }; mood: number | null; energy: number | null; sleep: number | null; checkins: number;
   minutes: { total: number; by_kind: Record<string, number>; by_dimension: { id: string | null; key: string | null; name: string; minutes: number }[] }; index: number | null; gap: number | null;
 }
-export interface Status { version: string; edition: string; needs_setup: boolean; registration_open: boolean; demo_enabled: boolean; default_locale: string; worker: boolean; email: boolean }
+export interface Status { version: string; edition: string; needs_setup: boolean; setup_code: boolean; registration_open: boolean; demo_enabled: boolean; default_locale: string; worker: boolean; email: boolean }

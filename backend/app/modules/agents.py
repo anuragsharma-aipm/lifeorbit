@@ -9,6 +9,7 @@ from typing import Any, Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import distinct_on
 
 from .. import models as m
 from ..ai import gateway
@@ -107,8 +108,8 @@ def view(me: Ctx, a: m.Agent, last: m.AgentRun | None = None) -> dict[str, Any]:
 def list_agents(me: Me) -> dict[str, Any]:
     rows = me.all(m.Agent, order=m.Agent.created_at)
     latest = {}
-    for r in me.db.scalars(select(m.AgentRun).where(m.AgentRun.user_id == me.user.id).order_by(m.AgentRun.agent_id, m.AgentRun.created_at.desc())
-                           .distinct(m.AgentRun.agent_id)):  # fmt: skip
+    newest = select(m.AgentRun).where(m.AgentRun.user_id == me.user.id).order_by(m.AgentRun.agent_id, m.AgentRun.created_at.desc())
+    for r in me.db.scalars(newest.ext(distinct_on(m.AgentRun.agent_id))):
         latest[r.agent_id] = r
     return {"agents": [view(me, a, latest.get(a.id)) for a in rows],
             "templates": [from_template(k, me.locale) for k in templates()],

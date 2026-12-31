@@ -1,0 +1,26 @@
+name: Container image
+# Publishes ghcr.io/<owner>/lifeorbit for Intel, AMD and ARM (Raspberry Pi, Apple silicon) when main changes or a version is tagged.
+on:
+  push: { branches: [main], tags: ["v*"] }
+permissions: { contents: read, packages: write }
+
+jobs:
+  build:
+    strategy:
+      matrix: { include: [{ arch: amd64, os: ubuntu-latest }, { arch: arm64, os: ubuntu-24.04-arm }] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}-${{ matrix.arch }}"
+          docker build -t "$image" . && docker push "$image"
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag=$([ "$GITHUB_REF_TYPE" = tag ] && echo "${GITHUB_REF_NAME#v}" || echo latest)
+          docker buildx imagetools create -t "$image:$tag" "$image:$GITHUB_SHA-amd64" "$image:$GITHUB_SHA-arm64"

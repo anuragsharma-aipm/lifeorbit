@@ -42,6 +42,7 @@ class SignIn(Credentials):
 
 
 class Register(Credentials):
+    setup_code: str = Field("", max_length=200)
     name: str = Field("", max_length=80)
     locale: str = "en-GB"
     timezone: str = "Europe/London"
@@ -85,6 +86,7 @@ def status(db: Db) -> dict[str, Any]:
         "version": __version__,
         "edition": s.edition,
         "needs_setup": user_count(db) == 0,
+        "setup_code": bool(s.setup_code),
         "registration_open": s.registration_open,
         "demo_enabled": s.demo_enabled,
         "default_locale": s.default_locale,
@@ -102,6 +104,9 @@ def register(db: Db, body: Register, request: Request, response: Response) -> di
     first = user_count(db) == 0
     if not first and not get_settings().registration_open:
         raise ApiError(403, "registration_closed")
+    code = get_settings().setup_code
+    if first and code and not secrets.compare_digest(body.setup_code.strip().encode(), code.strip().encode()):
+        raise ApiError(403, "setup_code_wrong")
     check_password_strength(body.password, body.email)
     if db.scalar(select(m.User.id).where(m.User.email == body.email.lower())):
         raise ApiError(409, "email_in_use")

@@ -65,7 +65,7 @@ export default function Setup() {
             <Button size="lg" className="w-full" disabled={!status} onClick={next}>{c("next")}</Button>
           </div>
         )}
-        {step === 1 && <div className="space-y-5"><p className="text-sm text-muted">{t("admin_text")}</p><AccountForm action={auth("create")} zone={zone} onDone={next} /></div>}
+        {step === 1 && <div className="space-y-5"><p className="text-sm text-muted">{t("admin_text")}</p><AccountForm action={auth("create")} zone={zone} askCode={status?.setup_code} onDone={next} /></div>}
         {step === 2 && <div className="space-y-5"><p className="text-sm text-muted">{t("ai_text")}</p><ProviderForm onSaved={next} /><Button variant="ghost" className="w-full" onClick={next}>{t("ai_skip")}</Button></div>}
         {step === 3 && <div className="space-y-6"><p className="text-sm text-muted">{t("extras_text")}</p><WeatherForm /><FeedForm kind="rss" /><Button size="lg" className="w-full" onClick={next}>{c("next")}</Button></div>}
         {step === 4 && (

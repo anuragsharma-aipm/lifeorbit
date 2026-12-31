@@ -150,3 +150,26 @@ def test_hindi_account():
     p = Person("h@example.com", "hi-IN", "Asia/Kolkata")
     report = p.post("/reports", {"kind": "weekly"})
     assert "रेटिंग" in p.http.get(f"/api/v1/reports/{report['id']}/export/md").text
+
+
+def test_the_server_owner_can_reset_a_forgotten_password(me):
+    from app.cli import reset_password
+
+    assert reset_password("nobody@example.org") is None
+    email = me.get("/profile")["user"]["email"]
+    password = reset_password(email.upper())
+    me.get("/profile", expect=401)  # every device is signed out
+    me.post("/auth/login", {"email": email, "password": password}, expect=200)
+
+
+def test_a_setup_code_protects_the_first_account(settings):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    settings.setup_code = "blue heron"
+    http = TestClient(app, headers={"X-LifeOrbit": "1"})
+    body = {"email": "a@example.com", "password": "correct horse battery", "name": "", "locale": "en-GB", "timezone": "UTC"}
+    assert http.get("/api/v1/status").json()["setup_code"] is True
+    assert http.post("/api/v1/auth/register", json=body).json()["error"]["code"] == "setup_code_wrong"
+    assert http.post("/api/v1/auth/register", json={**body, "setup_code": "blue heron"}).status_code == 201
