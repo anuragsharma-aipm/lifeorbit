@@ -199,7 +199,7 @@ def routines(db: Session, now: datetime) -> None:
             last_month = day - timedelta(days=1)
             enqueue(db, "report", {"user_id": uid, "kind": "monthly", "on": last_month.isoformat()}, dedupe=f"monthly:{uid}:{day}", run_at=now)
         b = me.profile.backup or {}
-        if b.get("enabled") and local.hour >= 2 and (b.get("daily") or day.weekday() == 0):
+        if b.get("enabled") and local.hour >= 2:
             enqueue(db, "backup", {"user_id": uid}, dedupe=f"backup:{uid}:{day}", run_at=now)
         if local.hour == 3:
             clean_up(me, now)
