@@ -1,6 +1,6 @@
 # LifeOrbit
 
-**Your Life. Your Goals. Your Intelligence.** · [हिन्दी में पढ़ें](README.hi.md) · [Start it in a few minutes](#start-it)
+**Your Life. Your Goals. Your Intelligence.** · [Start it in a few minutes](#start-it)
 
 ## Vision
 
@@ -8,7 +8,7 @@ A world where everyone has intelligence working for the life they chose, and whe
 
 ## Mission
 
-Give every person a private place to see their whole life, decide what matters and act on it, with AI as an advisor they control. Free, open source, and in their own language.
+Give every person a private place to see their whole life, decide what matters and act on it, with AI as an advisor they control. Free, open source, and designed for every language.
 
 ## The problem
 
@@ -17,7 +17,7 @@ Give every person a private place to see their whole life, decide what matters a
 - **Your life is in pieces.** Goals are in one app, habits in another, money in a third, and your worries in a chat window. Nothing sees the whole, so nothing can tell you that work is going well *because* sleep and family are paying for it.
 - **Your tools reward activity, not meaning.** Streaks, badges and feeds are good at bringing you back to an app. They rarely ask whether you are heading somewhere you want to go.
 - **Your most personal context lives in someone else's account.** To get good advice you have to explain yourself, again and again, to a service whose rules, prices and models can change without you.
-- **Many people are left out.** People with no clear goal yet, people on a hard day, and people who think in Hindi and not in English.
+- **Many people are left out.** People with no clear goal yet, people on a hard day, and people whose first language is not English.
 
 ## Why now
 
@@ -52,6 +52,10 @@ The demand is here, and the control is missing. Models will keep getting better 
 4. **Delegate.** Describe a helper in plain words, such as "a five-minute AI briefing every morning at 7". Choose what it may read, test it, and let it work.
 5. **Learn.** Weekly reviews and a monthly Personal Board Meeting show what is changing, and what the evidence is.
 
+## For every language
+
+LifeOrbit is designed for every language, and more are being added. Text, dates, plurals and writing direction are built to adapt, including for languages written from right to left. Version 0.1 works in English and Hindi today, and anyone can [add the next one](docs/guides/add-language.md) by translating files, mostly without writing code.
+
 ## What we will not do
 
 - Sell or collect your information. There is no telemetry, advertising or central account.
@@ -66,7 +70,7 @@ Not by time in the app. We ask whether people can say what matters to them, retu
 
 ## Where we are
 
-Version 0.1 is a complete first release for one person, on a computer or a small server. AI providers are tested against stand-ins and not yet with real keys. Next come real-provider testing, a native review of the Hindi, and more connections to the tools you use. See the [roadmap](ROADMAP.md).
+Version 0.1 is a complete first release for one person, on a computer or a small server. AI providers are tested against stand-ins and not yet with real keys. Next come real-provider testing, more languages, and more connections to the tools you use. See the [roadmap](ROADMAP.md).
 
 ## Start it
 
