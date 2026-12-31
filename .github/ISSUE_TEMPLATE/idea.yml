@@ -1,0 +1,7 @@
+name: An idea
+description: Suggest an improvement
+labels: [idea]
+body:
+  - { type: textarea, id: need, attributes: { label: "What would it help someone do?" }, validations: { required: true } }
+  - { type: textarea, id: idea, attributes: { label: "Your idea" } }
+  - { type: textarea, id: care, attributes: { label: "Could it add pressure, guilt or a privacy risk? How would we avoid that?" } }
