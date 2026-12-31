@@ -1,0 +1,6 @@
+name: Translation
+description: Correct a translation or offer a new language
+labels: [translation]
+body:
+  - { type: input, id: language, attributes: { label: "Language" }, validations: { required: true } }
+  - { type: textarea, id: change, attributes: { label: "Where is it, what does it say, and what should it say?" } }
