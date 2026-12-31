@@ -42,7 +42,7 @@ class Widget(BaseModel):
 
 
 class DashboardIn(BaseModel):
-    name: str = Field(min_length=1, max_length=80)
+    name: str = Field("", max_length=80)
     widgets: list[Widget] = Field(max_length=40)
 
 

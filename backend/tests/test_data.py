@@ -182,3 +182,9 @@ def test_server_translations_match():
         assert set(other) == set(keys(base)), path
         for k, v in keys(base).items():
             assert names(other[k]) == names(v), f"{path}: {k}"
+
+
+def test_a_feed_that_answers_with_an_error_is_explained(me, fake, settings):
+    settings.allow_private_feeds = True
+    r = me.post("/integrations/subscriptions", {"kind": "rss", "url": fake.url + "/missing.xml"}, expect=502)
+    assert r["error"] == {"code": "source_error", "params": {"status": 404}}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
 import { GoalForm, LEVELS } from "@/components/goal-form";
-import { Badge, Bar, Button, cn, Failed, LinkButton, Loading, Notice, PageHeader, Tabs } from "@/components/ui";
+import { Badge, Bar, Button, cn, Failed, LinkButton, Loading, Notice, PageHeader, TabPanel, Tabs } from "@/components/ui";
 import { useApi, useErrorText } from "@/lib/api";
 import type { Goal } from "@/lib/types";
 import { useDates, useDimensionName, useOrbit } from "@/lib/use-names";
@@ -40,9 +40,9 @@ export default function Goals() {
               {check.competing.length > 0 && <p>{t("competing", { goals: f.list(check.competing.map((g) => `“${g.title}”`)) })}</p>}
               {check.blocked.map((b) => <p key={b.id}>{t("blocked", { goal: b.goal, other: f.list(b.waiting_for.map((x) => `“${x}”`)) })}</p>)}
             </Notice>)}
-          <Tabs value={tab} onChange={setTab} tabs={Object.keys(sets).map((k) => ({ value: k, label: `${t(`tab_${k}` as never)} (${sets[k].length})` }))} />
+          <Tabs value={tab} onChange={setTab} tabs={Object.keys(sets).map((k) => ({ value: k, label: `${t(`tab_${k}` as never)} (${sets[k].length})` }))}><TabPanel value={tab}>
           {rows.length === 0 && <p className="text-muted">{t("none_here")}</p>}
-          <ul className="space-y-1">{roots.map((g) => <Branch key={g.id} g={g} all={rows} depth={0} />)}</ul>
+          <ul className="space-y-1">{roots.map((g) => <Branch key={g.id} g={g} all={rows} depth={0} />)}</ul></TabPanel></Tabs>
         </>
       )}
       {adding && <GoalForm onClose={() => setAdding(false)} />}

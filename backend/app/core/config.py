@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     edition: str = "personal"
     allow_registration: bool | None = None
     demo_enabled: bool = True
+    # When set, the first account can be created only with this code. Use it when setting up on a public address.
+    setup_code: str | None = None
+    # Runs the worker inside the API process, to fit one small cloud instance. Otherwise run `python -m app.scheduling`.
+    worker_in_api: bool = False
     public_url: str = "http://localhost:3000"
     session_days: int = 30
     default_locale: str = "en-GB"

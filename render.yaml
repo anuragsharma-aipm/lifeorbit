@@ -1,0 +1,24 @@
+# Puts a private LifeOrbit online with Render. See docs/guides/cloud.md
+databases:
+  - name: lifeorbit-db
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    region: frankfurt # or oregon, ohio, virginia, singapore. Use the same one below. It cannot be changed later.
+    postgresMajorVersion: "17"
+    databaseName: lifeorbit
+    ipAllowList: [] # not reachable from the internet
+services:
+  - type: web
+    name: lifeorbit
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    healthCheckPath: /api/v1/status
+    disk: { name: data, mountPath: /data, sizeGB: 1 } # backups made in the app
+    envVars:
+      - { key: DATABASE_URL, fromDatabase: { name: lifeorbit-db, property: connectionString } }
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: SETUP_CODE, sync: false } # Render asks you to choose this
+      - { key: DEMO_ENABLED, value: "false" }
+      - { key: EDITION, value: personal }
+      - { key: ALLOW_PRIVATE_AI_ENDPOINTS, value: "false" }

@@ -1,0 +1,61 @@
+# docker compose up -d, and then open http://localhost:3000
+# No setting is required. .env.example lists the optional ones.
+
+name: lifeorbit
+
+x-app: &app
+  image: ${LIFEORBIT_IMAGE:-lifeorbit:local}
+  build: .
+  restart: unless-stopped
+  user: "10001:10001"
+  env_file: [{ path: .env, required: false }]
+  environment: &env
+    DATABASE_URL: ${DATABASE_URL:-postgresql://lifeorbit@db:5432/lifeorbit}
+    DATABASE_PASSWORD_FILE: ${DATABASE_PASSWORD_FILE-/secrets/db_password}
+  volumes: [data:/data, secrets:/secrets:ro]
+  # Lets LifeOrbit reach Ollama or LM Studio on this computer at http://host.docker.internal
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+services:
+  # Makes a random database password the first time. No password is ever shipped.
+  secrets:
+    image: postgres:17-alpine
+    entrypoint: ["sh", "-c", "[ -s /secrets/db_password ] || (umask 077; head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /secrets/db_password); chown 10001:70 /secrets/db_password; chmod 440 /secrets/db_password"]
+    volumes: [secrets:/secrets]
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: lifeorbit, POSTGRES_DB: lifeorbit, POSTGRES_PASSWORD_FILE: /secrets/db_password }
+    volumes: [db:/var/lib/postgresql/data, secrets:/secrets:ro]
+    depends_on: { secrets: { condition: service_completed_successfully } }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U lifeorbit"], interval: 5s, timeout: 5s, retries: 20 }
+
+  migrate:
+    <<: *app
+    command: ["migrate"]
+    restart: "no"
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *app
+    command: ["api"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/status', timeout=4)"], interval: 10s, timeout: 5s, retries: 12, start_period: 10s }
+
+  worker:
+    <<: *app
+    command: ["worker"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  web:
+    <<: *app
+    command: ["web"]
+    volumes: []
+    environment: { API_URL: "http://api:8000", PORT: "3000" }
+    ports: ["${BIND:-127.0.0.1}:${WEB_PORT:-3000}:3000"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes: { db: {}, data: {}, secrets: {} }

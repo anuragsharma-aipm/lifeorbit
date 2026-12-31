@@ -14,11 +14,11 @@ os.environ["EDITION"] = "community"
 os.environ["ALLOW_PRIVATE_AI_ENDPOINTS"] = "true"
 os.environ["RATE_LIMIT_ENABLED"] = "false"
 
-from alembic import command  # noqa: E402
 from alembic.config import Config  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
+from alembic import command  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 from app.core.db import engine, session_factory  # noqa: E402
 from app.main import app  # noqa: E402

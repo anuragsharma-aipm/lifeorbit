@@ -230,3 +230,7 @@ def seed(me: Ctx, p: dict[str, Any], lang: int) -> None:
             db.add(m.AgentRun(user_id=uid, agent_id=a.id, trigger="manual", status="done", engine="built-in", scopes=a.scopes,
                               output=built_in(me, a, gather(me, a)), finished_at=m.now()))  # fmt: skip
     db.commit()
+    if p["mix"]:
+        from .reports import generate
+
+        generate(me, "weekly", today - timedelta(days=7))

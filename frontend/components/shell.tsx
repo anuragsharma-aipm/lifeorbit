@@ -77,14 +77,15 @@ export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [more, setMore] = useState(false);
   useProfileSync(profile);
+  const early = path.startsWith("/settings"); // open before onboarding too, so that an export can be restored first
 
   useEffect(() => {
     if (error?.status === 401) router.replace("/login");
-    else if (profile && !profile.onboarded) router.replace("/welcome");
-  }, [error, profile, router]);
+    else if (profile && !profile.onboarded && !early) router.replace("/welcome");
+  }, [error, profile, router, early]);
 
   if (error && error.status !== 401) return <main className="mx-auto max-w-md p-6"><Failed text={text(error)} retry={() => refetch()} /></main>;
-  if (!profile?.onboarded) return <Loading className="min-h-dvh" />;
+  if (!profile || (!profile.onboarded && !early)) return <Loading className="min-h-dvh" />;
   const here = (href: string) => path === href || path.startsWith(`${href}/`);
   const link = (n: (typeof NAV)[number], extra?: string) => (
     <Link key={n.key} href={n.href} aria-current={here(n.href) ? "page" : undefined} onClick={() => setMore(false)}

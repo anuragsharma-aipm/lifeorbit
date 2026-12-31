@@ -4,7 +4,7 @@ from typing import Any
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, **params: Any) -> None:
+    def __init__(self, status: int, code: str, /, **params: Any) -> None:
         super().__init__(code)
         self.status, self.code, self.params = status, code, params
 

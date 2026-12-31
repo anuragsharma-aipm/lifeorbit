@@ -27,7 +27,7 @@ function NewAgent() {
   const from = template ?? start?.draft;
   return (
     <>
-      <TextLink href="/team">← {team("title")}</TextLink>
+      <div className="mx-auto max-w-2xl"><TextLink href="/team">← {team("title")}</TextLink></div>
       {from ? <>{start?.method === "rules" && <Notice className="mx-auto mb-6 max-w-2xl">{t("rules_note")}</Notice>}<AgentBuilder from={from} /></> : (
         <div className="mx-auto max-w-2xl">
           <PageHeader title={t("title")} intro={t("intro")} />
