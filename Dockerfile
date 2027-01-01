@@ -1,6 +1,6 @@
 # One image runs every part of LifeOrbit: `web`, `api`, `worker`, `migrate`, or `all` of them for a small cloud instance.
 
-FROM node:22-slim AS web
+FROM node:26-slim AS web
 WORKDIR /src
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY frontend/package.json frontend/package-lock.json ./
