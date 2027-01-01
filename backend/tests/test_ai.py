@@ -194,6 +194,10 @@ def add_feed(me, fake, settings):
 def test_scheduled_briefing_has_real_sources_and_runs_once(me, fake, settings, db):
     sub = add_feed(me, fake, settings)
     assert sub["name"] == "Grid News" and "url" not in sub
+    # The weekly and monthly reviews are on by default, and the worker below would add their notifications on a
+    # Sunday evening or the first of a month. This test counts notifications, so it turns them off.
+    db.execute(update(m.Profile).values(reviews={}))
+    db.commit()
     a = agent(me, scopes=["news", "goals"], keywords=["storage"], schedule={"type": "daily", "time": "07:00"})
     me.post(f"/agents/{a['id']}/activate", expect=409)  # it has to be tested first
     finish(me, a, test=True)
