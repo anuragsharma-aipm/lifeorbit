@@ -1,3 +1,5 @@
+import json
+
 import pyotp
 from fastapi.testclient import TestClient
 from sqlalchemy import text
@@ -173,3 +175,24 @@ def test_a_setup_code_protects_the_first_account(settings):
     assert http.get("/api/v1/status").json()["setup_code"] is True
     assert http.post("/api/v1/auth/register", json=body).json()["error"]["code"] == "setup_code_wrong"
     assert http.post("/api/v1/auth/register", json={**body, "setup_code": "blue heron"}).status_code == 201
+
+
+def test_recovery_codes_are_not_a_plain_digest(me, db):
+    """New codes are Argon2, and codes issued before that change still work."""
+    from app.core.security import hash_token
+
+    secret = me.post("/auth/2fa/start", {"password": me.password})["secret"]
+    codes = me.post("/auth/2fa/enable", {"code": pyotp.TOTP(secret).now()})["recovery_codes"]
+    stored = db.execute(text("select recovery_hashes from users where email = 'a@example.com'")).scalar_one()
+    assert all(h.startswith("$argon2") for h in stored)
+    assert not any(h == hash_token(c) for h, c in zip(stored, codes, strict=True))
+
+    # An account that still holds the old kind of hash can sign in with it, once.
+    old = "aaaaaa-bbbbbb"
+    db.execute(text("update users set recovery_hashes = :h where email = 'a@example.com'"),
+               {"h": json.dumps([hash_token(old)])})
+    db.commit()
+    c = TestClient(app, headers={"X-LifeOrbit": "1"})
+    login = {"email": "a@example.com", "password": me.password}
+    assert c.post("/api/v1/auth/login", json={**login, "code": old}).json()["ok"]
+    assert c.post("/api/v1/auth/login", json={**login, "code": old}).status_code == 401

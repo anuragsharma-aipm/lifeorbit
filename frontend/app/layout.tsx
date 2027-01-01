@@ -22,13 +22,15 @@ const early = `(function(){var d=document.documentElement.dataset;if(d.choice===
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const jar = await cookies();
-  const accept = (await headers()).get("accept-language");
+  const head = await headers();
+  const accept = head.get("accept-language");
+  const nonce = head.get("x-nonce") ?? undefined;
   const locale = asLocale(jar.get(LOCALE_COOKIE)?.value ?? accept);
   const [theme = "system", text = "normal", motion = "auto"] = (jar.get(LOOK_COOKIE)?.value ?? "").split(".").filter(Boolean);
   const look = { theme: ["light", "dark"].includes(theme) ? theme : "system", text: text === "large" ? "large" : "normal", motion: motion === "reduced" ? "reduced" : "auto" };
   return (
     <html lang={locale} dir={direction(locale)} data-choice={look.theme} data-theme={look.theme === "system" ? "light" : look.theme} data-text={look.text} data-motion={look.motion} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: early }} /></head>
+      <head><script nonce={nonce} dangerouslySetInnerHTML={{ __html: early }} /></head>
       <body><Providers locale={locale} messages={await loadMessages(locale)} look={look}>{children}</Providers></body>
     </html>
   );
