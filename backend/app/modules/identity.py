@@ -19,8 +19,11 @@ from ..core.security import (
     check_password_strength,
     client_ip,
     hash_password,
+    hash_recovery_code,
     hash_token,
+    new_recovery_code,
     rate_limit,
+    recovery_code_matches,
     verify_password,
 )
 
@@ -129,10 +132,10 @@ def check_second_factor(user: m.User, code: str) -> bool:
                 user.totp_last_step = candidate
                 return True
         return False
-    hashed = hash_token(code)
-    if hashed in user.recovery_hashes:
-        user.recovery_hashes = [h for h in user.recovery_hashes if h != hashed]
-        return True
+    for stored in user.recovery_hashes:
+        if recovery_code_matches(code, stored):
+            user.recovery_hashes = [h for h in user.recovery_hashes if h != stored]
+            return True
     return False
 
 
@@ -230,9 +233,9 @@ def enable_2fa(me: Me, body: Code) -> dict[str, list[str]]:
     rate_limit(me.db, f"2fa:{me.user.id}", 10, 900)
     if not me.user.totp_secret or me.user.totp_enabled or not check_second_factor(me.user, body.code):
         raise ApiError(400, "wrong_code")
-    codes = [f"{secrets.token_hex(3)}-{secrets.token_hex(3)}" for _ in range(8)]
+    codes = [new_recovery_code() for _ in range(8)]
     me.user.totp_enabled = True
-    me.user.recovery_hashes = [hash_token(c) for c in codes]
+    me.user.recovery_hashes = [hash_recovery_code(c) for c in codes]
     me.audit("two_factor_enabled")
     me.db.commit()
     return {"recovery_codes": codes}

@@ -42,11 +42,34 @@ def check_password_strength(password: str, email: str) -> None:
 
 
 def hash_token(token: str) -> str:
+    """For session tokens: 256 bits of randomness, so a plain digest cannot be searched."""
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def new_recovery_code() -> str:
+    """64 bits, in two readable halves. Short enough for the 20-character code box."""
+    return f"{secrets.token_hex(4)}-{secrets.token_hex(4)}"
+
+
+def hash_recovery_code(code: str) -> str:
+    """Argon2, not a plain digest: a recovery code stands in for the second step, and the column is not encrypted."""
+    return _hasher.hash(code)
+
+
+def recovery_code_matches(code: str, stored: str) -> bool:
+    if stored.startswith("$argon2"):
+        try:
+            _hasher.verify(stored, code)
+            return True
+        except (VerifyMismatchError, InvalidHashError):
+            return False
+    # Codes issued before the change to Argon2. Still accepted, so nobody is locked out.
+    return secrets.compare_digest(stored, hash_token(code))
+
+
 def client_ip(request: Request) -> str:
-    # The web container is the only thing in front of the API, and it sets this header itself.
+    # The web container is the only thing in front of the API, and it sets this header itself. It is empty when
+    # nothing in front sets X-Forwarded-For, and then every caller shares one bucket. Limits per account still hold.
     return request.headers.get("x-lifeorbit-client", "") or (request.client.host if request.client else "unknown")
 
 
