@@ -10,7 +10,7 @@ jobs:
       matrix: { include: [{ arch: amd64, os: ubuntu-latest }, { arch: arm64, os: ubuntu-24.04-arm }] }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}-${{ matrix.arch }}"
